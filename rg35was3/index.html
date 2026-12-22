@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut">
+<meta name="robots" content="noindex,nofollow">
+<title>Kunduz Mobilya · 3B tasarım</title>
+<script>
+// Kunduz müşteri 3B sayfası (kunduz-tasarim-sistemi/prototip/musteri3b/sablon.html). Ortak dosyalar bir üst klasörün lib/ klasöründe;
+// adres sonu "/" ile de, "/" olmadan da (kunduzmobilya.com/3b/<kod>) çalışsın diye yollar burada hesaplanır.
+(function () {
+  var yer = location.origin + location.pathname.replace(/\/(index\.html)?$/, '') + '/';
+  var lib = new URL('../lib/', yer).href;
+  window.KUNDUZ_3B = { lib: lib, sahne: new URL('sahne.glb?v=20261223005540', yer).href };
+  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = lib + 'goster.css?v=20261223005540'; document.head.appendChild(css);
+  var im = document.createElement('script'); im.type = 'importmap';
+  im.textContent = JSON.stringify({ imports: { three: lib + 'three.module.min.js', 'three/addons/': lib } }); document.head.appendChild(im);
+  var js = document.createElement('script'); js.type = 'module'; js.src = lib + 'goster.js?v=20261223005540'; document.head.appendChild(js);
+})();
+</script>
+</head>
+<body>
+<noscript>Bu sayfa için tarayıcıda JavaScript açık olmalı.</noscript>
+</body>
+</html>
